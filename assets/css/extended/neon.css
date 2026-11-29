@@ -317,7 +317,7 @@ code, pre, kbd { font-family: var(--lf-mono); }
 /* ----- portfolio ----- */
 .lf-page-head h1 { font-size: 2.2rem; }
 .lf-page-sub { color: var(--lf-muted); margin-top: 6px; }
-.lf-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 20px; align-items: start; }
+.lf-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 20px; grid-auto-rows: 1fr; }
 .lf-project {
     display: flex; flex-direction: column; gap: 12px; padding: 18px 20px;
     border-radius: var(--radius); border: 1px solid var(--lf-line);
@@ -330,7 +330,7 @@ code, pre, kbd { font-family: var(--lf-mono); }
 .lf-project h2 { font-size: 1.12rem; margin: 0; word-break: break-word; }
 .lf-project h2 a { color: var(--primary); }
 .lf-project h2 a:hover { color: var(--lf-cyan); }
-.lf-project-desc { color: var(--lf-muted); font-size: .92rem; line-height: 1.55; margin: 0; }
+.lf-project-desc { color: var(--lf-muted); font-size: .92rem; line-height: 1.55; margin: 0 0 auto; }
 /* topics: always one line; scroll sideways, edges fade when tags are hidden there */
 .lf-project-topics {
     display: flex; flex-wrap: nowrap; gap: 6px; min-width: 0;
