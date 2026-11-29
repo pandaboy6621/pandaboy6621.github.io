@@ -1,0 +1,7 @@
+# Per-project overrides for the Portfolio page's second button (the repo's GitHub "homepage" link).
+# data/projects.json is regenerated from GitHub on every deploy, so customize buttons here instead.
+# icon: globe (default) | usb
+contour-nightscout-bridge:
+  label: Flash device
+  icon: usb
+  title: Open the browser flasher (Chrome or Edge with Web Serial)
