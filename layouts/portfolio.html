@@ -14,7 +14,7 @@
     </div>
     <p class="lf-project-desc">{{ .description | default "No description yet." }}</p>
     {{- with .topics }}
-    <div class="lf-project-topics">{{ range first 5 . }}<span class="lf-tag lf-tag-sm">{{ . }}</span>{{ end }}</div>
+    <div class="lf-project-topics" aria-label="Topics">{{ range . }}<span class="lf-tag lf-tag-sm">{{ . }}</span>{{ end }}</div>
     {{- end }}
     <div class="lf-project-meta">
       {{- with .language }}<span class="lf-lang"><i class="lf-lang-dot lf-lang-{{ . | urlize }}"></i>{{ . }}</span>{{ end }}
@@ -34,4 +34,25 @@
 {{- with $gh }}
 <p class="lf-more"><a href="https://github.com/{{ .user }}?tab=repositories" target="_blank" rel="noopener">See everything on GitHub →</a></p>
 {{- end }}
+<script>
+// Topic rows stay on one line: scroll sideways, fade whichever edge has more tags hidden.
+document.querySelectorAll('.lf-project-topics').forEach(function (el) {
+  function update() {
+    var max = el.scrollWidth - el.clientWidth;
+    el.classList.toggle('lf-fade-l', el.scrollLeft > 2);
+    el.classList.toggle('lf-fade-r', el.scrollLeft < max - 2);
+  }
+  el.addEventListener('scroll', update, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(update).observe(el);
+  update();
+  // Mouse wheel scrolls the row sideways, but hands back to the page at either end.
+  el.addEventListener('wheel', function (e) {
+    if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var max = el.scrollWidth - el.clientWidth;
+    if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max - 1)) return;
+    e.preventDefault();
+    el.scrollLeft += e.deltaY;
+  }, { passive: false });
+});
+</script>
 {{- end }}

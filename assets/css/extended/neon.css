@@ -331,7 +331,28 @@ code, pre, kbd { font-family: var(--lf-mono); }
 .lf-project h2 a { color: var(--primary); }
 .lf-project h2 a:hover { color: var(--lf-cyan); }
 .lf-project-desc { color: var(--lf-muted); font-size: .92rem; line-height: 1.55; margin: 0; flex: 1; }
-.lf-project-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+/* topics: always one line; scroll sideways, edges fade when tags are hidden there */
+.lf-project-topics {
+    display: flex; flex-wrap: nowrap; gap: 6px; min-width: 0;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 1px 0;
+}
+.lf-project-topics::-webkit-scrollbar { display: none; }
+.lf-project-topics .lf-tag { flex: 0 0 auto; white-space: nowrap; }
+.lf-project-topics .lf-tag:hover { box-shadow: none; }  /* glow would be clipped by the scroller */
+.lf-project-topics.lf-fade-r {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+}
+.lf-project-topics.lf-fade-l {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px);
+            mask-image: linear-gradient(90deg, transparent, #000 36px);
+}
+.lf-project-topics.lf-fade-l.lf-fade-r {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
 .lf-project-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; color: #6f7ca3; }
 .lf-lang { display: inline-flex; align-items: center; gap: 6px; }
 .lf-lang-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lf-cyan); display: inline-block; }
