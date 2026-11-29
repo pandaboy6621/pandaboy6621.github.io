@@ -317,9 +317,9 @@ code, pre, kbd { font-family: var(--lf-mono); }
 /* ----- portfolio ----- */
 .lf-page-head h1 { font-size: 2.2rem; }
 .lf-page-sub { color: var(--lf-muted); margin-top: 6px; }
-.lf-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 22px; }
+.lf-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 20px; align-items: start; }
 .lf-project {
-    display: flex; flex-direction: column; gap: 12px; padding: 22px;
+    display: flex; flex-direction: column; gap: 12px; padding: 18px 20px;
     border-radius: var(--radius); border: 1px solid var(--lf-line);
     background: linear-gradient(180deg, rgba(17, 24, 48, .9), rgba(10, 14, 28, .9));
     transition: transform .2s, border-color .2s, box-shadow .2s;
@@ -330,7 +330,7 @@ code, pre, kbd { font-family: var(--lf-mono); }
 .lf-project h2 { font-size: 1.12rem; margin: 0; word-break: break-word; }
 .lf-project h2 a { color: var(--primary); }
 .lf-project h2 a:hover { color: var(--lf-cyan); }
-.lf-project-desc { color: var(--lf-muted); font-size: .92rem; line-height: 1.55; margin: 0; flex: 1; }
+.lf-project-desc { color: var(--lf-muted); font-size: .92rem; line-height: 1.55; margin: 0; }
 /* topics: always one line; scroll sideways, edges fade when tags are hidden there */
 .lf-project-topics {
     display: flex; flex-wrap: nowrap; gap: 6px; min-width: 0;
@@ -359,7 +359,7 @@ code, pre, kbd { font-family: var(--lf-mono); }
 .lf-lang-python { background: #3572a5; } .lf-lang-swift { background: #f05138; } .lf-lang-shell { background: #89e051; }
 .lf-lang-typescript { background: #3178c6; } .lf-lang-javascript { background: #f1e05a; } .lf-lang-go { background: #00add8; }
 .lf-lang-css { background: #663399; } .lf-lang-html { background: #e34c26; } .lf-lang-c\+\+, .lf-lang-cpp { background: #f34b7d; }
-.lf-project-links { display: flex; gap: 10px; }
+.lf-project-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .lf-btn-sm {
     padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 600;
     color: #041016; background: linear-gradient(90deg, var(--lf-cyan), #8be9ff);
@@ -533,6 +533,9 @@ code, pre, kbd { font-family: var(--lf-mono); }
 @media (prefers-reduced-motion: reduce) { .lf-switch-knob { transition: none; } }
 
 /* portfolio button icons */
-.lf-btn-sm { display: inline-flex; align-items: center; gap: 6px; }
+.lf-btn-sm { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex: none; }
 .lf-btn-sm svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .lf-btn-sm .lf-ext-ico { width: 12px; height: 12px; opacity: .75; margin-left: 1px; }
+/* portfolio uses more of the middle column so cards aren't cramped */
+.lf-center .main:has(.lf-projects) { max-width: 1180px; }
+.lf-center .main:has(.lf-projects) ~ .footer { max-width: 1180px; }
